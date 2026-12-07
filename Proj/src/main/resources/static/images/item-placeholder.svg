@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250">
+    <rect width="400" height="250" rx="20" fill="#eef2ff"/>
+    <rect x="115" y="65" width="170" height="120" rx="12" fill="#a5b4fc"/>
+    <path d="M115 100 L200 145 L285 100" fill="none" stroke="#6366f1" stroke-width="8"/>
+    <text x="200" y="220" text-anchor="middle" font-size="18" fill="#4338ca">
+        MoveMate item
+    </text>
+</svg>
