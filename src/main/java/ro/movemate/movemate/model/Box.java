@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import ro.movemate.movemate.visitor.MoveTreeVisitor;
 
 @Entity
 @Table(name = "storage_box")
@@ -103,5 +104,8 @@ public class Box {
 
     public void setUnpacked(boolean unpacked) {
         this.unpacked = unpacked;
+    }
+    public void accept(MoveTreeVisitor visitor) {
+        visitor.visit(this);
     }
 }

@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
+import ro.movemate.movemate.visitor.MoveTreeVisitor;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -79,5 +80,8 @@ public class Room {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+    public void accept(MoveTreeVisitor visitor) {
+        visitor.visit(this);
     }
 }

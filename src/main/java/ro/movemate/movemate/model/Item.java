@@ -4,6 +4,7 @@ package ro.movemate.movemate.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+import ro.movemate.movemate.visitor.MoveTreeVisitor;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -91,5 +92,8 @@ public class Item {
 
     public void setFragile(boolean fragile) {
         this.fragile = fragile;
+    }
+    public void accept(MoveTreeVisitor visitor) {
+        visitor.visit(this);
     }
 }

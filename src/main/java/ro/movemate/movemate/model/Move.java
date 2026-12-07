@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import ro.movemate.movemate.visitor.MoveTreeVisitor;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -87,5 +88,8 @@ public class Move {
 
     public void setMoveDate(LocalDate moveDate) {
         this.moveDate = moveDate;
+    }
+    public void accept(MoveTreeVisitor visitor) {
+        visitor.visit(this);
     }
 }

@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import ro.movemate.movemate.model.Box;
 import ro.movemate.movemate.service.BoxService;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -49,5 +50,11 @@ public class BoxController {
     public ResponseEntity<Void> deleteBox(@PathVariable Long id) {
         boxService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/recommended-order")
+    public List<Box> getRecommendedOrder(
+            @RequestParam(defaultValue = "priority") String strategy
+    ) {
+        return boxService.getRecommendedOrder(strategy);
     }
 }
