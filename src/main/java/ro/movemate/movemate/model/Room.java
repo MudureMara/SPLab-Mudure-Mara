@@ -7,10 +7,12 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 import ro.movemate.movemate.visitor.MoveTreeVisitor;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import ro.movemate.movemate.composite.MoveTreeComponent;
 
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-public class Room {
+public class Room implements MoveTreeComponent {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -83,5 +85,10 @@ public class Room {
     }
     public void accept(MoveTreeVisitor visitor) {
         visitor.visit(this);
+    }
+    @Override
+    @JsonIgnore
+    public List<Box> getChildren() {
+        return boxes;
     }
 }

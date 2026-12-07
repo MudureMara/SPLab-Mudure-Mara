@@ -5,10 +5,11 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import ro.movemate.movemate.visitor.MoveTreeVisitor;
-
+import ro.movemate.movemate.composite.MoveTreeComponent;
+import java.util.List;
 @Entity
 @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-public class Item {
+public class Item implements MoveTreeComponent {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -95,5 +96,10 @@ public class Item {
     }
     public void accept(MoveTreeVisitor visitor) {
         visitor.visit(this);
+    }
+    @Override
+    @JsonIgnore
+    public List<MoveTreeComponent> getChildren() {
+        return List.of();
     }
 }
