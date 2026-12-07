@@ -1,0 +1,56 @@
+TTITLUL PROIECTULUI: MoveMate – Organizator inteligent pentru mutarea într-o locuință nouă
+
+1. DESCRIEREA PROIECTULUI
+
+MoveMate este o aplicație web destinată organizării și gestionării procesului de mutare într-o locuință nouă. Aplicația permite utilizatorilor să organizeze camerele, cutiile de depozitare și obiectele care trebuie transportate.
+
+Scopul aplicației este de a simplifica procesul de mutare prin gestionarea informațiilor într-o structură arborescentă și prin oferirea unor instrumente de prioritizare a despachetării.
+
+2. STRUCTURA ARBORESCENTĂ
+
+Aplicația utilizează o structură arborescentă formată din patru niveluri:
+
+1. Mutare (Move) – reprezintă un proiect de mutare într-o locuință nouă.
+2. Cameră (Room) – reprezintă o cameră din noua locuință.
+3. Cutie (Box) – reprezintă o cutie de depozitare asociată unei camere.
+4. Obiect (Item) – reprezintă un obiect individual depozitat într-o cutie.
+
+Fiecare obiect va conține informații suplimentare, precum denumirea, descrierea, cantitatea, valoarea estimată și dacă este fragil sau nu.
+
+3. FUNCȚIONALITĂȚILE PRINCIPALE
+
+- Adăugarea unor mutări, camere, cutii și obiecte noi.
+- Vizualizarea structurii arborescente complete.
+- Modificarea informațiilor existente.
+- Ștergerea elementelor din structură.
+- Generarea unor statistici privind numărul de camere, cutii și obiecte.
+- Calcularea valorii totale estimate a obiectelor.
+- Evidențierea obiectelor fragile.
+
+4. FUNCȚIONALITATE SPECIALĂ – PRIORITIZAREA DESPACHETĂRII
+
+Aplicația va include un sistem de prioritizare a cutiilor pentru despachetare.
+
+Fiecare cutie va putea avea un nivel de prioritate:
+- URGENT – cutii care conțin obiecte necesare imediat.
+- MEDIU – cutii care conțin obiecte utile, dar care nu sunt necesare imediat.
+- SCĂZUT – cutii care conțin obiecte care pot fi despachetate ulterior.
+
+Utilizatorul va putea marca o cutie ca despachetată sau nedespachetată.
+
+Aplicația va putea afișa ordinea recomandată pentru despachetarea cutiilor și va calcula progresul despachetării.
+
+5. TEHNOLOGII UTILIZATE
+
+- Java
+- Spring Boot
+- Spring Web pentru implementarea REST API.
+- Spring Data JPA pentru gestionarea datelor.
+- H2 Database pentru stocarea informațiilor.
+- Thymeleaf pentru interfața web.
+- HTML, CSS și Bootstrap pentru realizarea interfeței grafice.
+- Git și GitHub pentru versionarea codului.
+
+6. SCOPUL PROIECTULUI
+
+Scopul aplicației este de a oferi o modalitate simplă și eficientă de organizare a procesului de mutare, prin gestionarea informațiilor într-o structură arborescentă, generarea de statistici și prioritizarea inteligentă a activităților de despachetare.

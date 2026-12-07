@@ -1,0 +1,11 @@
+
+### Adaugă o mutare
+POST http://localhost:8080/api/moves
+Content-Type: application/json
+
+{
+  "name": "Mutarea în apartamentul nou",
+  "oldAddress": "Strada Veche 10",
+  "newAddress": "Strada Nouă 25",
+  "moveDate": "2026-12-20"
+}
