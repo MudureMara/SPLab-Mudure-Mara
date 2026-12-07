@@ -1,0 +1,102 @@
+
+package ro.movemate.movemate.model;
+
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "storage_box")
+public class Box {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String description;
+
+    @Enumerated(EnumType.STRING)
+    private Priority priority = Priority.MEDIUM;
+
+    private boolean unpacked = false;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "room_id")
+    private Room room;
+
+    @OneToMany(
+            mappedBy = "box",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<Item> items = new ArrayList<>();
+
+    public Box() {
+    }
+
+    public Box(String name, String description,
+               Priority priority) {
+        this.name = name;
+        this.description = description;
+        this.priority = priority;
+    }
+
+    public void addItem(Item item) {
+        items.add(item);
+        item.setBox(this);
+    }
+
+    public void removeItem(Item item) {
+        items.remove(item);
+        item.setBox(null);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Priority getPriority() {
+        return priority;
+    }
+
+    public boolean isUnpacked() {
+        return unpacked;
+    }
+
+    public Room getRoom() {
+        return room;
+    }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setPriority(Priority priority) {
+        this.priority = priority;
+    }
+
+    public void setUnpacked(boolean unpacked) {
+        this.unpacked = unpacked;
+    }
+}

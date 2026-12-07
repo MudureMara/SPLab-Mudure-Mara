@@ -1,0 +1,78 @@
+
+package ro.movemate.movemate.model;
+
+import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+public class Room {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String description;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "move_id")
+    private Move move;
+
+    @OneToMany(
+            mappedBy = "room",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<Box> boxes = new ArrayList<>();
+
+    public Room() {
+    }
+
+    public Room(String name, String description) {
+        this.name = name;
+        this.description = description;
+    }
+
+    public void addBox(Box box) {
+        boxes.add(box);
+        box.setRoom(this);
+    }
+
+    public void removeBox(Box box) {
+        boxes.remove(box);
+        box.setRoom(null);
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Move getMove() {
+        return move;
+    }
+
+    public List<Box> getBoxes() {
+        return boxes;
+    }
+
+    public void setMove(Move move) {
+        this.move = move;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+}
