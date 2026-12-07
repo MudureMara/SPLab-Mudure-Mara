@@ -2,12 +2,15 @@
 package ro.movemate.movemate.service;
 
 import jakarta.persistence.EntityNotFoundException;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import ro.movemate.movemate.model.Box;
 import ro.movemate.movemate.model.Item;
 import ro.movemate.movemate.persistence.BoxRepository;
 import ro.movemate.movemate.persistence.ItemRepository;
+import ro.movemate.movemate.validation.ItemValidationChain;
 
 import java.util.List;
 
@@ -17,21 +20,28 @@ public class ItemService {
 
     private final ItemRepository itemRepository;
     private final BoxRepository boxRepository;
+    private final ItemValidationChain validationChain;
 
-    public ItemService(ItemRepository itemRepository,
-                       BoxRepository boxRepository) {
+    public ItemService(
+            ItemRepository itemRepository,
+            BoxRepository boxRepository,
+            ItemValidationChain validationChain
+    ) {
         this.itemRepository = itemRepository;
         this.boxRepository = boxRepository;
+        this.validationChain = validationChain;
     }
 
     public Item createForBox(Long boxId, Item item) {
+
+        validationChain.validate(item);
+
         Box box = boxRepository.findById(boxId)
                 .orElseThrow(() ->
-                        new EntityNotFoundException(
-                                "Cutia nu exista: " + boxId
-                        ));
+                        new EntityNotFoundException("Box not found"));
 
         box.addItem(item);
+
         return itemRepository.save(item);
     }
 
@@ -44,12 +54,13 @@ public class ItemService {
     public Item findById(Long id) {
         return itemRepository.findById(id)
                 .orElseThrow(() ->
-                        new EntityNotFoundException(
-                                "Obiectul nu exista: " + id
-                        ));
+                        new EntityNotFoundException("Item not found"));
     }
 
     public Item update(Long id, Item updatedItem) {
+
+        validationChain.validate(updatedItem);
+
         Item item = findById(id);
 
         item.setName(updatedItem.getName());
@@ -62,6 +73,7 @@ public class ItemService {
     }
 
     public void delete(Long id) {
+
         Item item = findById(id);
         itemRepository.delete(item);
     }
