@@ -1,12 +1,16 @@
 
 package ro.movemate.movemate.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "storage_box")
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Box {
 
     @Id
@@ -23,6 +27,7 @@ public class Box {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "room_id")
+    @JsonIgnore
     private Room room;
 
     @OneToMany(
@@ -35,8 +40,7 @@ public class Box {
     public Box() {
     }
 
-    public Box(String name, String description,
-               Priority priority) {
+    public Box(String name, String description, Priority priority) {
         this.name = name;
         this.description = description;
         this.priority = priority;
@@ -72,6 +76,7 @@ public class Box {
         return unpacked;
     }
 
+    @JsonIgnore
     public Room getRoom() {
         return room;
     }

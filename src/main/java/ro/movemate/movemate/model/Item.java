@@ -1,9 +1,12 @@
 
 package ro.movemate.movemate.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 @Entity
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class Item {
 
     @Id
@@ -21,6 +24,7 @@ public class Item {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "box_id")
+    @JsonIgnore
     private Box box;
 
     public Item() {
@@ -60,6 +64,7 @@ public class Item {
         return fragile;
     }
 
+    @JsonIgnore
     public Box getBox() {
         return box;
     }
