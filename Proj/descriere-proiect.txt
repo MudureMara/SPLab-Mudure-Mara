@@ -54,3 +54,27 @@ Aplicația va putea afișa ordinea recomandată pentru despachetarea cutiilor ș
 6. SCOPUL PROIECTULUI
 
 Scopul aplicației este de a oferi o modalitate simplă și eficientă de organizare a procesului de mutare, prin gestionarea informațiilor într-o structură arborescentă, generarea de statistici și prioritizarea inteligentă a activităților de despachetare.
+
+
+7. DESIGN PATTERNS UTILIZATE
+
+În cadrul aplicației MoveMate au fost implementate următoarele șabloane de proiectare (Design Patterns):
+
+- **Composite** – permite reprezentarea structurii arborescente a mutării, organizată pe nivelurile Move → Room → Box → Item.
+- **Strategy** – permite alegerea strategiei de ordonare a cutiilor pentru despachetare, în funcție de prioritatea acestora.
+- **Command** – încapsulează operația de marcare a unei cutii ca despachetată sau nedespachetată.
+- **Chain of Responsibility** – realizează validarea obiectelor printr-un lanț de verificări succesive.
+- **Visitor** – permite calcularea statisticilor despre camere, cutii, obiecte și valoarea totală estimată.
+- **Proxy** – controlează accesul la încărcarea imaginii prin intermediul unui obiect intermediar.
+
+8. ARHITECTURA APLICAȚIEI
+
+Aplicația este organizată pe mai multe niveluri de responsabilitate:
+
+- **Model** – definește entitățile principale ale aplicației: Move, Room, Box și Item.
+- **Persistence** – gestionează accesul la baza de date prin intermediul repository-urilor și Spring Data JPA.
+- **Service** – conține logica aplicației și operațiile efectuate asupra datelor.
+- **Controller** – gestionează cererile HTTP și expune funcționalitățile prin intermediul REST API.
+- **Web Controller** – conectează serviciile aplicației cu interfața web realizată folosind Thymeleaf.
+- **Pachetele dedicate Design Patterns** – conțin implementările șabloanelor de proiectare utilizate în cadrul aplicației.
+
